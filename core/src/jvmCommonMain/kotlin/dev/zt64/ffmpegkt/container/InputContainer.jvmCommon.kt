@@ -3,6 +3,9 @@ package dev.zt64.ffmpegkt.container
 import dev.zt64.ffmpegkt.avutil.Frame
 import dev.zt64.ffmpegkt.avutil.util.checkError
 import dev.zt64.ffmpegkt.avutil.util.checkTrue
+import dev.zt64.ffmpegkt.avutil.util.FfmpegException
+import dev.zt64.ffmpegkt.codec.ERROR_AGAIN
+import dev.zt64.ffmpegkt.codec.ERROR_EOF
 import dev.zt64.ffmpegkt.codec.Packet
 import org.bytedeco.ffmpeg.avcodec.AVPacket
 import org.bytedeco.ffmpeg.avutil.AVDictionary
@@ -21,14 +24,19 @@ public actual class InputContainer(ctx: NativeAVFormatContext2) : Container(ctx)
         avformat_find_stream_info(ctx, options).checkTrue()
     }
 
-    public actual fun demux(): List<Packet> {
+    public actual fun demux(maxPackets: Int): List<Packet> {
         return buildList {
-            while (true) {
+            while (size < maxPackets) {
                 try {
-                    val packet = Packet(AVPacket().apply { av_read_frame(this@InputContainer.native, this) })
+                    val nativePacket = AVPacket()
+                    av_read_frame(this@InputContainer.native, nativePacket).checkError()
+                    val packet = Packet(nativePacket)
                     add(packet)
-                } catch (_: Exception) {
-                    break
+                } catch (e: FfmpegException) {
+                    if (e.code == ERROR_EOF || e.code == ERROR_AGAIN) {
+                        break
+                    }
+                    throw e
                 }
             }
         }

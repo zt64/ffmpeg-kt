@@ -20,9 +20,10 @@ public expect class InputContainer : Container {
     /**
      * Read packets from the container.
      *
+     * @param maxPackets Maximum number of packets to read before returning.
      * @return A list of [Packet]s read from the container.
      */
-    public fun demux(): List<Packet>
+    public fun demux(maxPackets: Int = Int.MAX_VALUE): List<Packet>
 
     /**
      * Decode frames from the container.

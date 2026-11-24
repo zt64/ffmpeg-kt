@@ -2,9 +2,12 @@ package dev.zt64.ffmpegkt.container
 
 import dev.zt64.ffmpegkt.avutil.Dictionary
 import dev.zt64.ffmpegkt.avutil.Frame
+import dev.zt64.ffmpegkt.avutil.util.FfmpegException
 import dev.zt64.ffmpegkt.avutil.toNative
 import dev.zt64.ffmpegkt.avutil.util.checkError
 import dev.zt64.ffmpegkt.avutil.util.checkTrue
+import dev.zt64.ffmpegkt.codec.ERROR_AGAIN
+import dev.zt64.ffmpegkt.codec.ERROR_EOF
 import dev.zt64.ffmpegkt.codec.Packet
 import ffmpeg.*
 import kotlinx.cinterop.cValuesOf
@@ -24,16 +27,19 @@ public actual class InputContainer(ctx: NativeAVFormatContext2) : Container(ctx)
         avformat_find_stream_info(ctx.ptr, cValuesOf(options?.toNative()?.ptr)).checkTrue()
     }
 
-    public actual fun demux(): List<Packet> {
+    public actual fun demux(maxPackets: Int): List<Packet> {
         return buildList {
-            while (true) {
+            while (size < maxPackets) {
                 try {
                     val nativePacket = av_packet_alloc()!!.apply {
-                        av_read_frame(this@InputContainer.native.ptr, this)
+                        av_read_frame(this@InputContainer.native.ptr, this).checkError()
                     }
                     add(Packet(nativePacket.pointed))
-                } catch (e: Exception) {
-                    break
+                } catch (e: FfmpegException) {
+                    if (e.code == ERROR_EOF || e.code == ERROR_AGAIN) {
+                        break
+                    }
+                    throw e
                 }
             }
         }
