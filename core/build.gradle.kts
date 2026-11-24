@@ -1,5 +1,6 @@
 plugins {
     id("kmp-lib")
+    alias(libs.plugins.ksp)
 }
 
 description = "FFmpeg-kt core functionality, including the FFmpeg API and common data structures"
