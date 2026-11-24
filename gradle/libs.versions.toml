@@ -34,6 +34,7 @@ kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 
 android-library = { id = "com.android.library", version.ref = "android" }
+android-kmp-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "android" }
 android-application = { id = "com.android.application", version.ref = "android" }
 
 compatibility = { id = "org.jetbrains.kotlinx.binary-compatibility-validator", version.ref = "compatibility" }

@@ -12,7 +12,7 @@ fun DependencyHandler.compileOnly(dependency: Provider<PluginDependency>) {
 
 dependencies {
     compileOnly(libs.plugins.kotlin.multiplatform)
-    compileOnly(libs.plugins.android.library)
+    compileOnly(libs.plugins.android.kmp.library)
     implementation(libs.plugins.publish)
 }
 

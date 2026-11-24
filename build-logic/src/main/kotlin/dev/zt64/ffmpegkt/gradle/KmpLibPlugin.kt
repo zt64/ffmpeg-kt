@@ -4,10 +4,11 @@ import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.artifacts.VersionCatalog
 import org.gradle.api.artifacts.VersionCatalogsExtension
-import org.gradle.kotlin.dsl.*
+import org.gradle.kotlin.dsl.apply
+import org.gradle.kotlin.dsl.configure
+import org.gradle.kotlin.dsl.getByType
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
-import org.jetbrains.kotlin.gradle.tasks.KotlinNativeCompile
 
 internal fun Project.versionCatalog(): VersionCatalog {
     return extensions.getByType<VersionCatalogsExtension>().named("libs")
@@ -29,6 +30,9 @@ class KmpLibPlugin : Plugin<Project> {
                 compilations.getByName("main") {
                     cinterops.create("ffmpeg")
                 }
+                compilerOptions {
+                    freeCompilerArgs.add("-opt-in=kotlinx.cinterop.ExperimentalForeignApi")
+                }
             }
 
             sourceSets.apply {
@@ -39,12 +43,10 @@ class KmpLibPlugin : Plugin<Project> {
                         }
                     }
                 }
-            }
-        }
 
-        target.tasks.withType<KotlinNativeCompile>().configureEach {
-            compilerOptions {
-                optIn.add("kotlinx.cinterop.ExperimentalForeignApi")
+                getByName("nativeMain") {
+                    languageSettings.optIn("kotlinx.cinterop.ExperimentalForeignApi")
+                }
             }
         }
     }
