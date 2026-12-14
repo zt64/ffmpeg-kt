@@ -9,17 +9,9 @@ import kotlinx.cinterop.toKString
 import kotlinx.cinterop.value
 
 public actual object LibSwScale : FfmpegLibrary {
-    public override fun version(): Int {
-        return swscale_version().toInt()
-    }
-
-    public override fun configuration(): String {
-        return swscale_configuration()?.toKString().orEmpty()
-    }
-
-    public override fun license(): String {
-        return swscale_license()?.toKString().orEmpty()
-    }
+    public actual override val version: Int = swscale_version().toInt()
+    public actual override val configuration: String =swscale_configuration()?.toKString().orEmpty()
+    public actual override val license: String = swscale_license()?.toKString().orEmpty()
 
     public actual fun getCoefficients(colorspace: Int): Int {
         return sws_getCoefficients(colorspace)!!.pointed.value

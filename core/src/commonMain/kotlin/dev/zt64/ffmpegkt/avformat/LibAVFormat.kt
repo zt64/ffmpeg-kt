@@ -10,19 +10,19 @@ public expect object LibAVFormat : FfmpegLibrary {
      * Returns the version number of the libavformat library.
      * @return The library version integer.
      */
-    public override fun version(): Int
+    public override val version: Int
 
     /**
      * Returns the configuration string used to build the libavformat library.
      * @return The build configuration string.
      */
-    public override fun configuration(): String
+    public override val configuration: String
 
     /**
      * Returns the license of the libavformat library.
      * @return The license string.
      */
-    public override fun license(): String
+    public override val license: String
 
     /**
      * Initializes networking capabilities for FFmpeg.

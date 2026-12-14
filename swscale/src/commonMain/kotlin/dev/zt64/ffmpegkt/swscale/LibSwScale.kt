@@ -4,9 +4,9 @@ import dev.zt64.ffmpegkt.FfmpegLibrary
 import dev.zt64.ffmpegkt.avutil.video.PixelFormat
 
 public expect object LibSwScale : FfmpegLibrary {
-    public override fun version(): Int
-    public override fun configuration(): String
-    public override fun license(): String
+    public override val version: Int
+    public override val configuration: String
+    public override val license: String
 
     public fun getCoefficients(colorspace: Int): Int
     public fun isSupportedInput(pixFmt: PixelFormat): Boolean

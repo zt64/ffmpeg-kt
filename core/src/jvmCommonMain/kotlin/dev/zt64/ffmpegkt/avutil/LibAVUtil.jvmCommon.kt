@@ -17,13 +17,9 @@ public actual object LibAVUtil : FfmpegLibrary {
         System.setProperty("org.bytedeco.javacpp.nopointergc", "true")
     }
 
-    public actual override fun version(): Int = avutil_version()
-
-    public actual override fun configuration(): String {
-        return avutil_configuration()?.string.orEmpty()
-    }
-
-    public actual override fun license(): String = avutil_license().string
+    public actual override val version: Int = avutil_version()
+    public actual override val configuration: String = avutil_configuration()?.string.orEmpty()
+    public actual override val license: String = avutil_license().string
 
     public actual fun versionInfo(): String = av_version_info().string
 

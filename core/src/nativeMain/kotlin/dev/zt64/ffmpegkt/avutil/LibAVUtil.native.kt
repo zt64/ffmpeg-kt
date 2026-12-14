@@ -8,15 +8,9 @@ import ffmpeg.*
 import kotlinx.cinterop.*
 
 public actual object LibAVUtil : FfmpegLibrary {
-    public actual override fun version(): Int = avutil_version().toInt()
-
-    public actual override fun configuration(): String {
-        return avutil_configuration()?.toKString().orEmpty()
-    }
-
-    public actual override fun license(): String {
-        return avutil_license()?.toKString().orEmpty()
-    }
+    public actual override val version: Int = avutil_version().toInt()
+    public actual override val configuration: String = avutil_configuration()?.toKString().orEmpty()
+    public actual override val license: String = avutil_license()?.toKString().orEmpty()
 
     public actual fun versionInfo(): String {
         return av_version_info()?.toKString().orEmpty()
