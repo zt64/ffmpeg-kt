@@ -2,6 +2,9 @@ package dev.zt64.ffmpegkt.avutil
 
 import kotlin.jvm.JvmInline
 
+/**
+ * Media type
+ */
 @JvmInline
 public value class MediaType(public val num: Int) {
     public companion object {

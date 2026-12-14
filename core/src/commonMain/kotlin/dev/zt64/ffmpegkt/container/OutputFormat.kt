@@ -5,6 +5,9 @@ import dev.zt64.ffmpegkt.codec.CodecID
 
 internal expect class NativeAVOutputFormat
 
+/**
+ * Output format
+ */
 public expect value class OutputFormat internal constructor(internal val native: NativeAVOutputFormat) {
     public val name: String
     public val longName: String

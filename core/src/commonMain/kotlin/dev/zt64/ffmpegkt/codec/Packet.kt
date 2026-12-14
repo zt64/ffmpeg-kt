@@ -44,12 +44,21 @@ public class Packet(
     public var duration: Long = duration
         private set
 
+    /**
+     * Rescale timestamp
+     *
+     * @param source
+     * @param destination
+     */
     public fun rescaleTimestamp(source: Rational, destination: Rational) {
         pts = rescale(pts, source, destination)
         dts = rescale(dts, source, destination)
         duration = rescale(duration, source, destination)
     }
 
+    /**
+     * Decode
+     */
     public fun decode(): Frame {
         // This is a placeholder for the actual decoding logic.
         // In a real implementation, this would find the appropriate decoder

@@ -2,6 +2,13 @@ package dev.zt64.ffmpegkt.avutil.video
 
 import kotlin.jvm.JvmInline
 
+/**
+ * Video format
+ *
+ * @property name The name of this format
+ * @property isPlanar Whether this format is planar
+ * @property isRgb Whether this format is RGB
+ */
 public interface VideoFormat {
     public val name: String
     public val isPlanar: Boolean

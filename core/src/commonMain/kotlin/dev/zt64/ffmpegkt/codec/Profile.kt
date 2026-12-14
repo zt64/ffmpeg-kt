@@ -4,6 +4,9 @@ import kotlin.jvm.JvmInline
 
 public data class Profile(public val profile: Int, public val name: String)
 
+/**
+ * Profile type
+ */
 @JvmInline
 public value class ProfileType(public val value: Int) {
     public companion object {

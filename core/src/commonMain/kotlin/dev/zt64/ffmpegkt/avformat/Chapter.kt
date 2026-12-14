@@ -9,8 +9,8 @@ public expect class NativeAVChapter
  * A chapter
  *
  * @property id a
- * @property start
- * @property end
+ * @property start Start in [timeBase] units
+ * @property end End in [timeBase] units
  * @property timeBase
  * @property metadata
  */

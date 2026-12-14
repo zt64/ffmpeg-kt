@@ -2,6 +2,9 @@ package dev.zt64.ffmpegkt.avutil.hw
 
 import kotlin.jvm.JvmInline
 
+/**
+ * Hw device type
+ */
 @JvmInline
 public value class AVHWDeviceType @PublishedApi internal constructor(
     @PublishedApi

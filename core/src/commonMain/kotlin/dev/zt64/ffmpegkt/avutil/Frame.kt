@@ -6,6 +6,9 @@ import dev.zt64.ffmpegkt.avutil.video.PixelFormat
 
 internal expect class NativeAVFrame
 
+/**
+ * Frame
+ */
 public expect open class Frame : AutoCloseable {
     /**
      * The number of planes in the frame.
@@ -42,6 +45,10 @@ public expect open class Frame : AutoCloseable {
      * Non-refcounted frames behave as non-writable, i.e. a copy is always made.
      */
     public fun makeWritable()
+
+    /**
+     * Close this frame, freeing allocated memory
+     */
     final override fun close()
 }
 
@@ -71,8 +78,13 @@ public expect class VideoFrame() : Frame {
         format: PixelFormat
     )
 
+    /** Width of the frame in pixels */
     public inline var width: Int
+
+    /** Height of the frame in pixels */
     public inline var height: Int
+
+    /** Pixel format of the frame */
     public inline var format: PixelFormat
 }
 

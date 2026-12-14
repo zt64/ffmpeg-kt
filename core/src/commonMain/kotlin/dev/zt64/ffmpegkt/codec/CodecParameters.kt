@@ -5,6 +5,9 @@ import dev.zt64.ffmpegkt.avutil.audio.ChannelLayout
 import dev.zt64.ffmpegkt.avutil.audio.SampleFormat
 import dev.zt64.ffmpegkt.avutil.video.PixelFormat
 
+/**
+ * Codec parameters
+ */
 public expect open class CodecParameters {
     public val codecType: MediaType
     public val codecId: CodecID
@@ -33,6 +36,9 @@ internal inline fun CodecParameters.commonToString(): String {
         ")"
 }
 
+/**
+ * Audio codec parameters
+ */
 public expect class AudioCodecParameters : CodecParameters {
     public val format: SampleFormat
     public val channelLayout: ChannelLayout
@@ -66,6 +72,9 @@ internal inline fun AudioCodecParameters.commonToString(): String {
         ")"
 }
 
+/**
+ * Video codec parameters
+ */
 public expect class VideoCodecParameters : CodecParameters {
     public val format: PixelFormat
     public val width: Int

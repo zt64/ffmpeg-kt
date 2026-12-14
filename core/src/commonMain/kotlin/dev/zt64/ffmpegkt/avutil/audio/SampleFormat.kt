@@ -2,6 +2,9 @@ package dev.zt64.ffmpegkt.avutil.audio
 
 import kotlin.jvm.JvmInline
 
+/**
+ * Sample format for audio
+ */
 @JvmInline
 public value class SampleFormat(public val num: Int) {
     public companion object {

@@ -16,6 +16,9 @@ public expect value class ChannelLayout internal constructor(internal val native
     public fun copyTo(dst: ChannelLayout)
 
     public companion object {
+        /**
+         * Stereo channel layout with one left and one right channel.
+         */
         public val STEREO: ChannelLayout
     }
 }
