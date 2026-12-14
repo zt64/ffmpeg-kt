@@ -1,6 +1,7 @@
 package dev.zt64.ffmpegkt.gradle
 
 import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
+import com.android.build.api.withAndroid
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.artifacts.VersionCatalogsExtension
@@ -26,7 +27,8 @@ class KmpBasePlugin : Plugin<Project> {
             applyDefaultHierarchyTemplate {
                 common {
                     group("jvmCommon") {
-                        withAndroidTarget()
+                        @Suppress("UnstableApiUsage")
+                        withAndroid()
                         withJvm()
                     }
                 }
