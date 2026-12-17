@@ -23,7 +23,7 @@ public actual object LibAVUtil : FfmpegLibrary {
     public actual fun errorToString(error: Int): String {
         return memScoped {
             av_make_error_string(
-                alloc<ByteVar>().ptr,
+                allocArray<ByteVar>(AV_ERROR_MAX_STRING_SIZE),
                 AV_ERROR_MAX_STRING_SIZE.toULong(),
                 error
             )!!.toKString().trimEnd('\u0000')
