@@ -72,6 +72,7 @@ public actual value class IOContext(
                     requestedSize: Int
                 ): Int {
                     val remaining = dataSize - position
+                    if (remaining == 0) return AVERROR_EOF
                     val size = minOf(requestedSize, remaining)
 
                     memcpy(buf, bufferPointer.position(position.toLong()), size.toLong())
