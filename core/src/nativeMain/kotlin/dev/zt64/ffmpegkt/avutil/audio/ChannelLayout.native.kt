@@ -1,13 +1,8 @@
 package dev.zt64.ffmpegkt.avutil.audio
 
-import dev.zt64.ffmpegkt.avutil.audio.ChannelOrder
 import dev.zt64.ffmpegkt.avutil.util.checkError
-import ffmpeg.AVChannelLayout
-import ffmpeg.av_channel_layout_copy
-import ffmpeg.av_channel_layout_default
-import kotlinx.cinterop.alloc
-import kotlinx.cinterop.memScoped
-import kotlinx.cinterop.ptr
+import ffmpeg.*
+import kotlinx.cinterop.*
 
 public actual typealias NativeAVChannelLayout = AVChannelLayout
 
@@ -31,6 +26,10 @@ public actual value class ChannelLayout(public val native: NativeAVChannelLayout
 
     public actual companion object {
         public actual val STEREO: ChannelLayout
-            get() = TODO()
+            get() {
+                val layout = nativeHeap.alloc<NativeAVChannelLayout>()
+                av_channel_layout_default(layout.ptr, 2)
+                return ChannelLayout(layout)
+            }
     }
 }
