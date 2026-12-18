@@ -8,5 +8,5 @@ import dev.zt64.ffmpegkt.avutil.video.PixelFormat
 public data class HWConfig(
     val pixelFormat: PixelFormat,
     val methods: Int,
-    val deviceType: AVHWDeviceType
+    val deviceType: HWDeviceType
 )
