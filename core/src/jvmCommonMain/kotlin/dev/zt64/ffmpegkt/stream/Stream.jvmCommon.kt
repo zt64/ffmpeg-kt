@@ -2,7 +2,10 @@ package dev.zt64.ffmpegkt.stream
 
 import dev.zt64.ffmpegkt.avutil.Rational
 import dev.zt64.ffmpegkt.avutil.toNative
-import dev.zt64.ffmpegkt.codec.*
+import dev.zt64.ffmpegkt.codec.AudioCodecParameters
+import dev.zt64.ffmpegkt.codec.CodecContext
+import dev.zt64.ffmpegkt.codec.CodecParameters
+import dev.zt64.ffmpegkt.codec.VideoCodecParameters
 import org.bytedeco.ffmpeg.avformat.AVStream
 import org.bytedeco.ffmpeg.global.avcodec.avcodec_parameters_copy
 
@@ -11,9 +14,9 @@ public actual open class Stream(public val native: AVStream, public actual val c
         get() = native.index()
     public actual inline val id: Int
         get() = native.id()
-    public actual inline var timeBase: Rational
+    public actual var timeBase: Rational
         get() = Rational(native.time_base())
-        set(value) {
+        private set(value) {
             native.time_base(value.toNative())
         }
     public actual inline val startTime: Long
