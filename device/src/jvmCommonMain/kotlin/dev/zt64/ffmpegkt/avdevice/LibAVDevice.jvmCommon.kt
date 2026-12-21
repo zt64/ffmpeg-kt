@@ -19,9 +19,9 @@ public actual object LibAVDevice : FfmpegLibrary {
     public actual val videoOutputDevices: List<OutputFormat>
         get() = buildDeviceList(::av_output_video_device_next, ::OutputFormat)
 
-    public actual override fun version(): Int = avdevice_version()
-    public actual override fun configuration(): String = avdevice_configuration().string
-    public actual override fun license(): String = avdevice_license().string
+    public actual override val version: Int get() = avdevice_version()
+    public actual override val configuration: String get() = avdevice_configuration().string
+    public actual override val license: String get() = avdevice_license().string
 
     private inline fun <P : Pointer, W> buildDeviceList(
         crossinline next: (prev: P?) -> P?,

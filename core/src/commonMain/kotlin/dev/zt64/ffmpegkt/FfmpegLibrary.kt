@@ -11,7 +11,7 @@ public interface FfmpegLibrary {
      *
      * @return The library version as an integer.
      */
-    public fun version(): Int
+    public val version: Int
 
     /**
      * Retrieves the configuration string used to build the FFmpeg library.
@@ -20,12 +20,12 @@ public interface FfmpegLibrary {
      *
      * @return The build configuration string.
      */
-    public fun configuration(): String
+    public val configuration: String
 
     /**
      * Retrieves the license under which the FFmpeg library is distributed.
      *
      * @return The license string (e.g., "LGPL version 2.1 or later").
      */
-    public fun license(): String
+    public val license: String
 }

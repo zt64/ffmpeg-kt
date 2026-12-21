@@ -10,7 +10,7 @@ public expect object LibAVDevice : FfmpegLibrary {
     public val videoInputDevices: List<InputFormat>
     public val videoOutputDevices: List<OutputFormat>
 
-    public override fun version(): Int
-    public override fun configuration(): String
-    public override fun license(): String
+    override val version: Int
+    override val configuration: String
+    override val license: String
 }
