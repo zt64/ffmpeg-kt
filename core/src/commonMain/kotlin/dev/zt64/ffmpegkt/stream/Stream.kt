@@ -1,7 +1,10 @@
 package dev.zt64.ffmpegkt.stream
 
 import dev.zt64.ffmpegkt.avutil.Rational
-import dev.zt64.ffmpegkt.codec.*
+import dev.zt64.ffmpegkt.codec.AudioCodecParameters
+import dev.zt64.ffmpegkt.codec.CodecContext
+import dev.zt64.ffmpegkt.codec.CodecParameters
+import dev.zt64.ffmpegkt.codec.VideoCodecParameters
 
 /**
  * A data stream within a media container.
@@ -21,8 +24,13 @@ public expect open class Stream {
 
     /**
      * The time base of the stream, which is the fundamental unit of time (in seconds) for this stream's timestamps.
+     *
+     * This is managed internally by the container/encoder that owns the stream (e.g. via
+     * `OutputContainer.newVideoStream`/`newAudioStream`) and cannot be set directly by consumers,
+     * since an inconsistent time base would corrupt muxing.
      */
     public var timeBase: Rational
+        private set
 
     /**
      * The start time of the stream
