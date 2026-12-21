@@ -7,7 +7,7 @@ import ffmpeg.avfilter_version
 import kotlinx.cinterop.toKString
 
 public actual object LibAVFilter : FfmpegLibrary {
-    actual override fun version(): Int = avfilter_version().toInt()
-    actual override fun configuration(): String = avfilter_configuration()!!.toKString()
-    actual override fun license(): String = avfilter_license()!!.toKString()
+    actual override val version: Int get() = avfilter_version().toInt()
+    actual override val configuration: String get() = avfilter_configuration()!!.toKString()
+    actual override val license: String get() = avfilter_license()!!.toKString()
 }
