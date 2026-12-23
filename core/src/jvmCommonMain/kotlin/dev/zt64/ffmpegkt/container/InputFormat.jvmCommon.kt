@@ -21,7 +21,14 @@ public actual value class InputFormat(
     public actual inline val flags: Int
         get() = native.flags()
     public actual inline val codecTag: List<CodecTag>
-        get() = emptyList()
+        get() = buildList {
+            var i = 0
+            while (true) {
+                val table = native.codec_tag(i++) ?: break
+                if (table.isNull) break
+                add(table)
+            }
+        }
 
     override fun toString(): String = commonToString()
 }
