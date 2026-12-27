@@ -13,6 +13,7 @@ kover = "0.9.11"
 publish = "0.37.0"
 ktx-resources = "0.17.0"
 ktlintPlugin = "15.0.1"
+#noinspection UnusedVersionCatalogEntry
 ktlint = "1.8.0"
 
 [libraries]
