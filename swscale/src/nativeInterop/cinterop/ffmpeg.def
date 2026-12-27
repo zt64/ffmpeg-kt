@@ -2,6 +2,7 @@ headers = libswscale/swscale.h
 headerFilter = libswscale/**
 package = ffmpeg
 
-compilerOpts.linux = -I/usr/include -I/usr/include/x86_64-linux-gnu
 linkerOpts.osx = -L/opt/local/lib -L/usr/local/opt/curl/lib -lswscale
-linkerOpts.linux = -L/usr/lib/x86_64-linux-gnu -L/usr/lib -lswscale
+# Kotlin/Native's Linux sysroot may be older than the host libraries required by libswscale.
+# The runtime loader resolves the shared library's dependencies on the target system.
+linkerOpts.linux = -L/usr/lib/x86_64-linux-gnu -L/usr/lib -lswscale --allow-shlib-undefined

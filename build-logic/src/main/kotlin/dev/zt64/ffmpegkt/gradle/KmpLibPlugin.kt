@@ -28,8 +28,11 @@ class KmpLibPlugin : Plugin<Project> {
 
             native {
                 compilations.getByName("main") {
-                    cinterops.create("ffmpeg")
+                    cinterops.create("ffmpeg") {
+                        compilerOpts(listOf("-I${project.rootProject.file("headers")}"))
+                    }
                 }
+
                 compilerOptions {
                     freeCompilerArgs.add("-opt-in=kotlinx.cinterop.ExperimentalForeignApi")
                 }

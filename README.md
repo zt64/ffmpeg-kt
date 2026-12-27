@@ -58,5 +58,7 @@ Contributions are welcome and appreciated
 
 ## License
 
-This project is licensed under the GNU GPL v3.0 License - see the [LICENSE](LICENSE) file for
-details
+This project is licensed under the GNU GPL v3.0 License; see [LICENSE](LICENSE).
+
+The bundled FFmpeg headers are licensed under the GNU LGPL v2.1 or later.
+See [headers/README.md](headers/README.md) for their provenance and license.
